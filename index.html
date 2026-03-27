@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Anushka ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e0, #ffe6f0);
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 350px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 150px;
+      width: 100%;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.15s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff66a3;
+      color: white;
+      left: 20px;
+      top: 70px;
+    }
+
+    #noBtn {
+      background-color: #999;
+      color: white;
+      right: 20px;
+      top: 70px;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff3385;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    #tease {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #666;
+      height: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 💖 Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4d88;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.7; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>
+    Anushka ❤️<br>
+    When are you coming back home? 🥺
+  </h1>
+
+  <div class="buttons" id="btnArea">
+    <button id="yesBtn">Saturday 😍</button>
+    <button id="noBtn">Sunday 😒</button>
+  </div>
+
+  <div id="tease"></div>
+
+  <div id="message">
+    Yayyy!! 😍💖<br>
+    I knew it!! I can't wait to see you 🥺❤️<br>
+    Come fast, I miss you sooo much 🏡✨
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const message = document.getElementById("message");
+  const tease = document.getElementById("tease");
+  const area = document.getElementById("btnArea");
+
+  let attempts = 0;
+
+  const teaseTexts = [
+    "Nice try 😜",
+    "Not happening 😂",
+    "Try harder 😏",
+    "Hehe almost 😆",
+    "No Sunday allowed 😝",
+    "Catch me if you can 🏃‍♂️"
+  ];
+
+  function moveButton() {
+    const areaWidth = area.clientWidth;
+    const areaHeight = area.clientHeight;
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const minX = areaWidth / 2;
+    const maxX = areaWidth - btnWidth;
+
+    const x = Math.random() * (maxX - minX) + minX;
+    const y = Math.random() * (areaHeight - btnHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // 😈 Increase speed effect
+    noBtn.style.transitionDuration = Math.max(0.05, 0.2 - attempts * 0.02) + "s";
+
+    // 😂 Show teasing message
+    tease.innerText = teaseTexts[attempts % teaseTexts.length];
+
+    attempts++;
+  }
+
+  // Desktop
+  noBtn.addEventListener("pointerenter", moveButton);
+
+  // Mobile
+  noBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    moveButton();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    tease.innerText = "Good choice 😍❤️";
+  });
+
+  // 💖 Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
